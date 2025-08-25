@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Local JSON</title>
+</head>
+<body>
+
+<h1 id="name">Loading Name...</h1>
+<p id="age"></p>
+<p id="country"></p>
+<p id="hobby"></p>
+<p id="food"></p>
+
+<button id="loadData">Load Information</button>
+
+
+<h2 id="postTitle">Loading...</h2>
+<p id="postBody"></p>
+<button id="fetchPost">Load Post</button>
+
+<script>
+  // JavaScript will come here
+//   First select the button element and assign it to a variable(btn)
+  const btn = document.getElementById('loadData')
+
+  btn.addEventListener('click', function() {
+      fetch("./data.json")
+      .then(function(response){
+        return response.json()
+      })
+      .then(function(data){
+        document.getElementById('name').innerHTML = "My name is " + data.name;
+       document.getElementById('age').innerHTML = "I am " + data.age
+       document.getElementById('country').innerHTML = data.country
+       document.getElementById('hobby').innerHTML = data.hobby
+       document.getElementById('food').innerHTML = data.favoritefood
+        })
+      
+  });
+//   Fetching friom an external source
+    const postBtn = document.getElementById('fetchPost')
+    
+    // Let add event action to the  post button element
+    postBtn.addEventListener('click',function(){
+        fetch("https://jsonplaceholder.typicode.com/posts/1")
+        .then(function(response){
+            return response.json()
+        })
+        .then(function(data){
+            document.getElementById('postTitle').innerHTML = data.title
+            document.getElementById('postBody').innerHTML = data.body
+        })
+    });
+      
+        
+</script>
+
+</body>
+</html
